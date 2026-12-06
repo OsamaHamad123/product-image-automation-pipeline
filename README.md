@@ -3,6 +3,28 @@
 [![CI](https://github.com/OsamaHamad123/product-image-automation-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/OsamaHamad123/product-image-automation-pipeline/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/OsamaHamad123/product-image-automation-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/OsamaHamad123/product-image-automation-pipeline/actions/workflows/codeql.yml)
 
+> **Finds, verifies and publishes a clean product photo for every SKU in a grocery catalogue. Gemini reads the label, the code decides, and a person reviews anything it cannot prove.**
+
+## At a glance
+**Features**
+- Reads SKUs from a Google Sheet (header matching in English and Arabic) and plans up to 4 search queries per SKU
+- Scores every candidate on brand, size, variant, pack and GTIN, with hard rejects for conflicts
+- Gemini Vision reads the label of the top candidates; failures fail closed and open a circuit breaker
+- Turns an approved image into a square white packshot on Cloudinary and writes the link back to the sheet through an outbox
+- Laravel review dashboard: approve, reject with a reason code, or upload, and every correction feeds later searches
+- Offline evaluation harness in CI with a hard gate: zero wrong auto-publishes
+
+**Tech stack:** Python (requests, OpenCV, NumPy/SciPy, Pillow, gspread, google-generativeai, Cloudinary SDK) ·
+Serper.dev + Open Food Facts · MariaDB (queue + sheet outbox) · optional Redis · Laravel 11 dashboard ·
+pytest · GitHub Actions + CodeQL.
+
+**What I built:** the `catalog_match/` decision core (identity parsing,
+query plan, providers, scoring, Gemini verification, decisions), the image processing and publishing step,
+the sheet outbox, the Laravel dashboard, the evaluation harness with its CI gate, and the Ubuntu deployment scripts.
+
+The architecture is the diagram under [How a search works](#how-a-search-works); run steps are under
+[Getting started](#getting-started).
+
 This pipeline finds a product photo for each SKU in a UAE grocery catalogue kept in a Google Sheet. A person reviews the photo before it is published.
 
 It reads SKUs from the sheet and searches for candidate images. Each candidate is scored on whether it shows the exact product: brand, size, variant and pack. The best candidates go to Gemini, which reads the label. The code then decides whether a candidate goes to a reviewer, is published automatically, or is reported as not found. An approved image becomes an 800×800 white packshot on Cloudinary, and its link is written back to the sheet. Staff review and correct results in a Laravel dashboard, and their corrections change later searches.
