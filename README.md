@@ -5,6 +5,8 @@
 
 > **Finds, verifies and publishes a clean product photo for every SKU in a grocery catalogue. Gemini reads the label, the code decides, and a person reviews anything it cannot prove.**
 
+<img src="docs/screenshots/overview.png" alt="Pipeline overview: Google Sheet, search and scoring, Gemini label reading, Laravel review, Cloudinary" width="720">
+
 ## At a glance
 **Features**
 - Reads SKUs from a Google Sheet (header matching in English and Arabic) and plans up to 4 search queries per SKU
