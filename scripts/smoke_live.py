@@ -9,8 +9,8 @@ Usage (on the machine with the keys, from the repository root):
 
 Without the Google Sheet (a machine with the keys but no credentials.json, e.g. a cloud session):
 
-    python scripts/smoke_live.py --rows-file runs/2026-10-03/rows_2_61.csv \
-        --brands-file runs/2026-10-03/brands_mapping_suggested.csv --dry-run --json runs/after.json
+    python scripts/smoke_live.py --rows-file tests/fixtures/live_run_2026_10_03/rows_2_61.csv \
+        --brands-file tests/fixtures/live_run_2026_10_03/brands_mapping_suggested.csv --dry-run --json runs/after.json
 
 --rows-file reads the products from a CSV (a header row with any of row, name, name_ar, brand,
 brand_ar, barcode, category, size; the sheet's header synonyms work too) or from an earlier
@@ -44,8 +44,8 @@ This replaces scripts/verify_image_search.py, which counted "any image returned"
 
 Record once, replay for free (catalog_match/cassette.py):
 
-    .venv\\Scripts\\python.exe scripts\\smoke_live.py --rows-file runs\\2026-10-03\\rows_2_61.csv ^
-        --brands-file runs\\2026-10-03\\brands_mapping_suggested.csv --dry-run --json runs\\after.json ^
+    .venv\\Scripts\\python.exe scripts\\smoke_live.py --rows-file tests\\fixtures\\live_run_2026_10_03\\rows_2_61.csv ^
+        --brands-file tests\\fixtures\\live_run_2026_10_03\\brands_mapping_suggested.csv --dry-run --json runs\\after.json ^
         --record runs\\cassette_2026-10 --record-shadow
     python scripts/replay_run.py runs/cassette_2026-10 --json runs/replayed.json      # offline, any code version
     python scripts/compare_runs.py runs/after.json runs/replayed.json
@@ -417,7 +417,7 @@ def mapping_report(rows, mappings, identity):
     if n and not mapped:
         lines.append("WARNING: none of this run's brands is in the Brands Mapping: every brand is searched as the "
                      "sheet writes it (no auto-publish, sheet misspellings unfixed, no excluded competitors). Fill "
-                     "the 'Brands Mapping' tab or pass --brands-file (e.g. runs/2026-10-03/brands_mapping_suggested.csv).")
+                     "the 'Brands Mapping' tab or pass --brands-file (e.g. tests/fixtures/live_run_2026_10_03/brands_mapping_suggested.csv).")
     return lines
 
 

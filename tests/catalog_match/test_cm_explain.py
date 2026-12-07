@@ -29,7 +29,7 @@ from catalog_match.models import (
 from catalog_match.score import rank_key, score_candidate
 
 REPO = Path(__file__).resolve().parents[2]
-RUN = REPO / "runs" / "2026-10-03"
+RUN = REPO / "tests" / "fixtures" / "live_run_2026_10_03"
 MAPPINGS = {"mr john": {"brand": "Mr John", "synonyms": ["MR JOHN"], "excluded_competitors": []},
             "target": {"brand": "Target", "synonyms": ["TARGET"], "excluded_competitors": []},
             "almarai": {"brand": "Almarai", "synonyms": ["ALMARAI"], "excluded_competitors": []}}

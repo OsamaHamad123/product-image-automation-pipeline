@@ -1,4 +1,4 @@
-"""scripts/smoke_live.py, honest about the live run of 2026-10-03 (runs/2026-10-03/smoke_6.json).
+"""scripts/smoke_live.py, honest about the live run of 2026-10-03 (tests/fixtures/live_run_2026_10_03/smoke_6.json).
 
 * Why a row has no pick is read on the listings that name the brand (tier 1 or 2): rows 38 and 41 were
   'label reader saw another product' because it had rejected other brands' store listings, while only
@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-RUN = REPO / "runs" / "2026-10-03"
+RUN = REPO / "tests" / "fixtures" / "live_run_2026_10_03"
 
 
 @pytest.fixture(scope="module")
