@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/OsamaHamad123/product-image-automation-pipeline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OsamaHamad123/product-image-automation-pipeline/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/OsamaHamad123/product-image-automation-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/OsamaHamad123/product-image-automation-pipeline/actions/workflows/codeql.yml)
+[![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](LICENSE)
 
 > **Finds, verifies and publishes a clean product photo for every SKU in a grocery catalogue. Gemini reads the label, the code decides, and a person reviews anything it cannot prove.**
 
