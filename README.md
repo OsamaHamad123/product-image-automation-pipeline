@@ -35,7 +35,7 @@ Laravel 11 · pytest · GitHub Actions + CodeQL.
 
 ## Run it
 
-- **Windows:** put `credentials.json` in the project root and run `setup_and_launch.bat`. See [`docs/walkthrough.md`](docs/walkthrough.md) (in Arabic).
+- **Windows:** put `credentials.json` in the project root and run `scripts\windows\setup_and_launch.bat`. See [`docs/walkthrough.md`](docs/walkthrough.md) (in Arabic).
 - **Manually:**
 
 ```bash

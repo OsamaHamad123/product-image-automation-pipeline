@@ -14,7 +14,7 @@
   - `laqta-outbox-flush.timer`: كل دقيقتين بيفرّغ طابور الكتابة للشيت (القسم 8).
   - `laqta-index-refresh.timer`: كل يوم 04:30 UTC بيحدّث فهرس المتاجر المحلي (القسم 8).
   - `laqta-run.path`: بيخلّي التشغيل اللي بتبدأه من اللوحة يضل شغّال حتى لو أعدت تشغيل php-fpm (القسم 8).
-  - `laqta-sync-worker.service`: فقط إذا بتستعمل Redis (نفس منطق `start_all.bat`).
+  - `laqta-sync-worker.service`: فقط إذا بتستعمل Redis (نفس منطق `scripts\windows\start_all.bat`).
 - **سجلات**: `logrotate` بيدوّر السجلات لحاله (القسم 12). **مراقبة**: عنوان `/healthz` لبرنامج مراقبة خارجي (القسم 11).
 - كل شي بيشتغل بمستخدم نظام اسمه `laqta` (مو root). إزالة الخلفية بـ BiRefNet اختيارية (CPU افتراضياً، وGPU لو متوفر).
 

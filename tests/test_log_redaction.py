@@ -202,7 +202,7 @@ def test_no_launcher_or_doc_runs_main_py_without_a_mode():
     import re
 
     found = []
-    for path in list(ROOT.glob("*.bat")) + list(ROOT.glob("*.ps1")) + list(ROOT.glob("*.md")) \
+    for path in list(ROOT.glob("scripts/windows/*.bat")) + list(ROOT.glob("scripts/windows/*.ps1")) + list(ROOT.glob("*.md")) \
             + list((ROOT / "docs").glob("*.md")) + list((ROOT / "deploy").rglob("*")) + list((ROOT / "scripts").glob("*")) \
             + [ROOT / "dashboard" / "app" / "Http" / "Controllers" / "ApiController.php"]:
         if not path.is_file():

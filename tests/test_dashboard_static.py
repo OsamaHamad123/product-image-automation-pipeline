@@ -24,11 +24,11 @@ SERVICES = DASH / "app" / "Services"
 MIGRATION = DASH / "database" / "migrations" / "2026_10_01_000001_add_identity_and_evidence_columns.php"
 
 LAUNCHERS = [
-    ROOT / "setup_and_launch.ps1",
-    ROOT / "setup_and_launch.bat",
-    ROOT / "launch_desktop.ps1",
-    ROOT / "launch_desktop.bat",
-    ROOT / "start_all.bat",
+    ROOT / "scripts" / "windows" / "setup_and_launch.ps1",
+    ROOT / "scripts" / "windows" / "setup_and_launch.bat",
+    ROOT / "scripts" / "windows" / "launch_desktop.ps1",
+    ROOT / "scripts" / "windows" / "launch_desktop.bat",
+    ROOT / "scripts" / "windows" / "start_all.bat",
 ]
 
 CHANGED_PHP = [
@@ -437,7 +437,7 @@ def test_launcher_keeps_the_dashboard_on_the_workers_mariadb():
     """Owner's launch log, 2026-10-03: 'Cannot index into a null array' at $Matches[1], then the dashboard .env was
     rewritten to SQLite. -match on Get-Content's line array filters lines and leaves $Matches empty, so the old block
     always took the SQLite path. Python only speaks MariaDB (pymysql): the dashboard must use the root .env DB_*."""
-    ps1 = read(ROOT / "setup_and_launch.ps1")
+    ps1 = read(ROOT / "scripts" / "windows" / "setup_and_launch.ps1")
     assert "DB_CONNECTION=sqlite" not in ps1 and "local_cache.db" not in ps1.replace("(local_cache.db)", "")
     block = ps1[ps1.index("$dbKeys = @("):ps1.index("# ----------------- 6.")]
     for key in ("DB_CONNECTION", "DB_HOST", "DB_PORT", "DB_DATABASE", "DB_USERNAME", "DB_PASSWORD"):
@@ -452,14 +452,14 @@ def test_launcher_keeps_the_dashboard_on_the_workers_mariadb():
 
 
 def test_launcher_generates_the_app_key_only_when_missing():
-    ps1 = read(ROOT / "setup_and_launch.ps1")
+    ps1 = read(ROOT / "scripts" / "windows" / "setup_and_launch.ps1")
     check = ps1[ps1.index("# توليد مفتاح التطبيق"):ps1.index("key:generate")]
     assert "ReadAllText($dashboardEnv)" in check and "Get-Content" not in check
 
 
 def test_launchers_pass_no_powershell_switches_to_native_programs():
     """'-ErrorAction' after a python/pip call is an argument to pip ('no such option: -E'), not to PowerShell."""
-    ps1 = read(ROOT / "setup_and_launch.ps1")
+    ps1 = read(ROOT / "scripts" / "windows" / "setup_and_launch.ps1")
     for line in ps1.splitlines():
         if line.lstrip().startswith("& $") and "-ErrorAction" in line:
             raise AssertionError(line)
@@ -468,7 +468,7 @@ def test_launchers_pass_no_powershell_switches_to_native_programs():
 def test_launcher_cache_cleanup_keeps_the_folders_gitignore():
     """Remove-Item '<dir>\\*' also deleted data/.gitignore at every launch, and the owner's next commit
     carried the deletion (twice, 2026-10-03). The cleanup must skip it, and the file must be in the repo."""
-    ps1 = read(ROOT / "setup_and_launch.ps1")
+    ps1 = read(ROOT / "scripts" / "windows" / "setup_and_launch.ps1")
     block = ps1[ps1.index("$laravelCacheDir = "):ps1.index("# ----------------- 5.")]
     assert 'Join-Path $laravelCacheDir "*"' not in block
     assert '$_.Name -ne ".gitignore"' in block
@@ -478,7 +478,7 @@ def test_launcher_cache_cleanup_keeps_the_folders_gitignore():
 
 def test_batch_titles_and_echoes_have_no_bare_ampersand():
     """'title Setup & Launcher' made cmd run 'Launcher' as a command (owner's log, 2026-10-03)."""
-    for bat in sorted(ROOT.glob("*.bat")):
+    for bat in sorted(ROOT.glob("scripts/windows/*.bat")):
         for line in read(bat).splitlines():
             stripped = line.strip().lower()
             if stripped.startswith(("title ", "echo ")):
