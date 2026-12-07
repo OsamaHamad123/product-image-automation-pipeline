@@ -297,8 +297,10 @@ def test_systemd_analyze_verifies_the_rendered_units(tmp_path):
         target.write_text(text)
         paths.append(str(target))
     done = subprocess.run(["systemd-analyze", "verify", *paths], capture_output=True, text=True, timeout=60)
+    # Only judge our own units: the host's system units (e.g. xfs_scrub_all on
+    # GitHub runners) print their own deprecation warnings we can't control.
     problems = [line for line in (done.stdout + done.stderr).splitlines()
-                if line.strip() and "not found" not in line]    # mariadb / redis units may be absent on a test box
+                if str(tmp_path) in line and "not found" not in line]    # mariadb / redis units may be absent on a test box
     assert not problems, "\n".join(problems)
 
 
