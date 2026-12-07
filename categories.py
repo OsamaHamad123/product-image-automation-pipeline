@@ -1711,11 +1711,11 @@ def normalize_category_path(l1_en, l2_en, l3_en):
             if l2_en and find_closest_match(l2_en, list(l1_data["subs"].keys())):
                 matched_l1 = temp_l1
                 break
-        
+
         # البحث في المستوى الثالث L3
         if not matched_l1:
             for temp_l1, l1_data in CATEGORIES.items():
-                for temp_l2, l2_data in l1_data["subs"].items():
+                for temp_l2, l2_data in l1_data["subs"].items():  # noqa: B007
                     if l3_en and find_closest_match(l3_en, list(l2_data["sub_subs"].keys())):
                         matched_l1 = temp_l1
                         break

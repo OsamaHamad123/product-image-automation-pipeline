@@ -561,29 +561,29 @@ class GeminiNormalizerClient:
         except requests.Timeout:
             # sent and never answered: most likely billed, so it counts with estimated tokens
             est_in, est_out = estimate_tokens(prompt)
-            raise NormalizerError("timeout", {"role": ROLE, "provider": PROVIDER, "model": self.model,
+            raise NormalizerError("timeout", {"role": ROLE, "provider": PROVIDER, "model": self.model,  # noqa: B904
                                               "input_tokens": est_in, "output_tokens": est_out, "estimated": True,
                                               "timed_out": True})
         except cassette.NotRecorded:
-            raise NormalizerError("not_recorded")
+            raise NormalizerError("not_recorded")  # noqa: B904
         except requests.RequestException:
-            raise NormalizerError("connection_error")
+            raise NormalizerError("connection_error")  # noqa: B904
         except Exception as exc:                 # a broken session or adapter is a failure, never a crash
-            raise NormalizerError(f"error:{type(exc).__name__}")
+            raise NormalizerError(f"error:{type(exc).__name__}")  # noqa: B904
         status = int(getattr(resp, "status_code", 0) or 0)
         if status != 200:
             raise NormalizerError(f"http_{status}")
         try:
             payload = resp.json()
         except Exception:
-            raise NormalizerError("bad_reply")
+            raise NormalizerError("bad_reply")  # noqa: B904
         usage = self._usage(payload, prompt)        # an answer is billed whatever its content
         try:
             first = payload["candidates"][0]
             text = "".join(p.get("text", "") for p in first["content"]["parts"] if isinstance(p, dict))
             data = json.loads(_FENCE_RE.sub("", text).strip())
         except Exception:
-            raise NormalizerError("bad_reply", usage)
+            raise NormalizerError("bad_reply", usage)  # noqa: B904
         if not isinstance(data, dict):
             raise NormalizerError("bad_reply", usage)
         return data, usage

@@ -1158,7 +1158,7 @@ def _expand(inp: RoundInput, report: RoundReport) -> RoundReport:
         with ThreadPoolExecutor(max_workers=len(jobs)) as ex:
             futs = [(qid, query, kind, ex.submit(_call, prov, query, hl, spec, qid)) for qid, prov, query, kind in jobs]
             done = [(qid, query, kind, f.result()) for qid, query, kind, f in futs]
-        for qid, query, kind, res in done:
+        for qid, query, kind, res in done:  # noqa: B007
             _record(report, res, query)
             new.extend(collector.collect([res], kind))
     if probe:

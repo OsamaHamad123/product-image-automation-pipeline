@@ -24,7 +24,7 @@ from typing import Any, List, Optional, Sequence
 
 import requests
 
-from .. import cassette, settings
+from .. import cassette, settings  # noqa: F401
 from ..models import Candidate, SkuSpec
 from .base import BaseProvider, ProviderHTTPError, page_domain, response_text, to_int
 from .serper import (_pattern_not_allowed, has_site_operators, hedged_http, remember_site_operators_blocked,

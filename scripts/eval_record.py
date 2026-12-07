@@ -1006,7 +1006,7 @@ def main(argv=None):
     try:
         from catalog_match import fetch, identity, providers, query_plan, settings, verify
     except ImportError as exc:
-        raise SystemExit(f"catalog_match is not complete on this checkout ({exc}); merge WP-2..WP-4 first")
+        raise SystemExit(f"catalog_match is not complete on this checkout ({exc}); merge WP-2..WP-4 first")  # noqa: B904
     if not settings.serper_api_key() or not settings.gemini_api_key():
         print("warning: SERPER_API_KEY or GEMINI_API_KEY is missing; the recording will not be representative")
 

@@ -53,6 +53,7 @@ The environment variables are listed under [Configuration](docs/ARCHITECTURE.md#
 ```bash
 pip install -r requirements-dev.txt
 pytest                 # everything that runs offline, including tests/eval
+ruff check .            # lint (rules in pyproject.toml); CI runs it on every pull request
 ```
 
 The tests never use the network or API keys; live-provider tests carry the `network` marker and are deselected. Tests run against the MariaDB database `automation_test`, never `automation_db`. The real-database tests in `tests/test_automation_flow.py` skip when MariaDB is unreachable. CI runs the suite against a MariaDB service container.

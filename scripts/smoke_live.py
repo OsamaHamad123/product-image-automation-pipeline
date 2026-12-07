@@ -336,7 +336,7 @@ def read_rows_file(path, row_numbers=None):
         for i, line in enumerate(table[1:], start=2):
             def cell(key):
                 idx = cols.get(key, -1)
-                return line[idx].strip() if 0 <= idx < len(line) else ""
+                return line[idx].strip() if 0 <= idx < len(line) else ""  # noqa: B023
             number = _row_number(line[row_col]) if 0 <= row_col < len(line) else None
             number = number if number is not None else i
             record = {"row_number": number, **{k: cell(k) for k in keys}}
@@ -426,7 +426,7 @@ def load_v2():
     try:
         from catalog_match import identity, pipeline, providers, settings, verify
     except ImportError as exc:
-        raise SystemExit(f"catalog_match is not complete on this checkout ({exc}); merge WP-2..WP-4 first")
+        raise SystemExit(f"catalog_match is not complete on this checkout ({exc}); merge WP-2..WP-4 first")  # noqa: B904
     return identity, pipeline, providers, settings, verify
 
 
@@ -1468,7 +1468,7 @@ def start_cassette(args, rows, mappings, meta, expansion, secrets):
             cas.write_meta(recording_meta(args, rows, mappings, meta, expansion))
         except Exception as exc:
             cassette.uninstall()
-            raise SystemExit(f"--record {args.record}: the cassette cannot be written "
+            raise SystemExit(f"--record {args.record}: the cassette cannot be written "  # noqa: B904
                              f"({redact(f'{type(exc).__name__}: {exc}', secrets)}); nothing was asked or paid yet")
         print(f"recording every external answer into {args.record}"
               f"{' (with shadow answers for later code versions)' if args.record_shadow else ''}")

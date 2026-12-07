@@ -174,7 +174,6 @@ def test_a_killed_worker_not_yet_reaped_counts_as_stopped():
     """Review fix: after kill -9 the worker can stay a zombie until its parent (or init) reaps it; posix_kill(pid, 0)
     still succeeds on a zombie. terminateWorker then reported 'running' (could not kill), so stop only recorded a
     request, kept the lock, and left the killed worker's rows in 'processing' until their 15-minute lease ran out."""
-    import signal
     import time
 
     zombie = os.fork()

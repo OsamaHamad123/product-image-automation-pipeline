@@ -5,7 +5,6 @@ rejections, the candidates and the publish lock are the real tables and the real
 Each test failed before its fix.
 """
 
-import json
 import os
 import socket
 import threading

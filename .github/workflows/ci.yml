@@ -11,6 +11,24 @@ permissions:
   contents: read
 
 jobs:
+  # Lint (config in pyproject.toml). Fast, so it runs as its own job next to pytest.
+  lint:
+    name: ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      # the version pinned in requirements-dev.txt, without the rest of the dependencies
+      - name: Install ruff
+        run: pip install "$(grep -E '^ruff==' requirements-dev.txt)"
+
+      - name: ruff check
+        run: ruff check . --output-format=github
+
   test:
     name: pytest
     runs-on: ubuntu-latest

@@ -13,7 +13,6 @@ Stage doubles and the offline fixture come from test_cm_expand.py; everything be
 
 from pathlib import Path
 
-import pytest
 
 from catalog_match import cassette, decide, expand, facade, pages, pipeline
 from catalog_match.identity import build_sku_spec

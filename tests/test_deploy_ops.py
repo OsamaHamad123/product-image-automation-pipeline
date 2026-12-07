@@ -9,11 +9,6 @@ dashboard/vendor, like the other dashboard tests.
 
 import importlib.util
 import shutil
-import subprocess
-import sys
-import tempfile
-import textwrap
-import time
 from pathlib import Path
 
 import pytest

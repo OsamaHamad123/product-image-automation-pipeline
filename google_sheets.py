@@ -31,7 +31,7 @@ import unicodedata
 import importlib
 import sys
 
-import pymysql
+import pymysql  # noqa: F401
 
 import atomic_file
 import config
@@ -564,7 +564,7 @@ def open_worksheet(client, sheet_name_or_url, worksheet_index=0):
                 titles = [ws.title for ws in sh.worksheets()]
             except Exception:
                 titles = []
-            raise SheetConfigError(f"التبويب '{tab_name}' غير موجود في الشيت. التبويبات المتاحة: {titles}")
+            raise SheetConfigError(f"التبويب '{tab_name}' غير موجود في الشيت. التبويبات المتاحة: {titles}")  # noqa: B904
     else:
         worksheet = _retrying(sh.get_worksheet, worksheet_index)
     if worksheet is not None:

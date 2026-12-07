@@ -84,26 +84,26 @@ def verify_google_sheets():
         print(f"❌ خطأ: ملف الاعتمادات (credentials.json) لم يتم العثور عليه في: {creds_file}")
         print("💡 الحل: تأكد من وضع ملف الاعتمادات في المجلد الرئيسي للمشروع.")
         return False
-        
+
     try:
         import google_sheets
         client = google_sheets.get_sheets_client()
         if not client:
             print("❌ فشل الاتصال: تعذر إنشاء عميل Google Sheets API.")
             return False
-            
+
         print("✅ نجح الاتصال الأولي بالخدمة السحابية لـ Google Sheets.")
-        
+
         # محاولة فتح جدول البيانات
         sheet_name = config.SPREADSHEET_NAME_OR_URL
         print(f"🔄 محاولة فتح جدول البيانات: '{sheet_name}'...")
         worksheet = google_sheets.open_worksheet(client, sheet_name)
         if worksheet:
-            print(f"✅ نجح العثور على ورقة العمل وفتحها بنجاح!")
+            print("✅ نجح العثور على ورقة العمل وفتحها بنجاح!")
             return True
         else:
-            print(f"❌ فشل فتح ورقة العمل: تأكد من مشاركة الشيت مع البريد الإلكتروني للـ Service Account.")
-            print(f"💡 البريد المستهدف: outomation-agent@boulevard-a50a0.iam.gserviceaccount.com")
+            print("❌ فشل فتح ورقة العمل: تأكد من مشاركة الشيت مع البريد الإلكتروني للـ Service Account.")
+            print("💡 البريد المستهدف: outomation-agent@boulevard-a50a0.iam.gserviceaccount.com")
             return False
     except Exception as e:
         print(f"❌ حدث خطأ أثناء فحص Google Sheets: {e}")
@@ -115,11 +115,11 @@ def verify_cloudinary():
         print("❌ خطأ: لم يتم ضبط إعدادات Cloudinary في ملف .env")
         print("💡 الحل: تحقق من قيم CLOUDINARY_CLOUD_NAME و CLOUDINARY_API_KEY و CLOUDINARY_API_SECRET.")
         return False
-        
+
     try:
         import cloudinary
         import cloudinary.api
-        
+
         # تهيئة الإعدادات
         cloudinary.config(
             cloud_name = config.CLOUDINARY_CLOUD_NAME,
@@ -127,7 +127,7 @@ def verify_cloudinary():
             api_secret = config.CLOUDINARY_API_SECRET,
             secure = True
         )
-        
+
         print(key_origin("CLOUDINARY_API_KEY", config.CLOUDINARY_API_KEY))
         print(f"🔄 محاولة إرسال اختبار Ping إلى Cloudinary ({config.CLOUDINARY_CLOUD_NAME})...")
         res = cloudinary.api.ping()
@@ -231,26 +231,26 @@ def verify_photoroom():
     if is_sandbox:
         print("⚠️ تنبيه: يتم استخدام مفتاح تجريبي (Sandbox Key).")
         print("💡 سيتم معالجة الصور للتجربة مجاناً ولكنها ستظهر بعلامة مائية (Watermark) ولن تستهلك رصيداً حقيقياً.")
-        
+
     # 2. فحص رصيد الصور المتاحة عبر الـ API
     account_url = "https://image-api.photoroom.com/v2/account"
     headers = {"x-api-key": api_key}
-    
+
     try:
         print("🔄 جاري التحقق من رصيد الحساب والاشتراك النشط لـ PhotoRoom...")
         acc_response = requests.get(account_url, headers=headers, proxies=proxies, timeout=10)
-        
+
         if acc_response.status_code == 200:
             acc_data = acc_response.json()
             images_info = acc_data.get("images", {})
             available = images_info.get("available", 0)
             subscription = images_info.get("subscription", 0)
-            
+
             if not is_sandbox and available <= 0:
                 print(f"❌ خطأ: مفتاح PhotoRoom صحيح ومصادق عليه، ولكنه لا يحتوي على رصيد صور متاح (الرصيد المتاح: {available} من {subscription}).")
                 print("💡 الحل: يرجى التأكد من نسخ المفتاح من مساحة العمل المدفوعة النشطة (Workspace/Space) وليس المساحة الافتراضية.")
                 return False
-                
+
             print(f"✅ نجح فحص مفتاح PhotoRoom بنجاح. رصيد الصور المتاحة: {available} صور (الاشتراك الكلي: {subscription}).")
             return True
         elif acc_response.status_code in [401, 403]:
@@ -261,13 +261,13 @@ def verify_photoroom():
             return False
     except Exception as e:
         print(f"⚠️ تنبيه أثناء الاتصال بنقطة فحص رصيد PhotoRoom: {e}. محاولة استخدام الفحص الاحتياطي...")
-        
+
     # 3. الفحص الاحتياطي (POST request) في حال فشل نقطة فحص الرصيد لأي سبب
     segment_url = "https://sdk.photoroom.com/v1/segment"
     try:
         print("🔄 محاولة إجراء فحص أولي بديل للمصادقة...")
         response = requests.post(segment_url, headers=headers, proxies=proxies, timeout=12)
-        
+
         if response.status_code in [400, 415]:
             print("✅ نجح فحص مفتاح PhotoRoom بنجاح عبر الفحص الاحتياطي والمصادقة صالحة.")
             return True
@@ -291,7 +291,7 @@ def verify_google_search():
     if not keys or not cxs:
         print("ℹ️ Google Custom Search غير مهيأ (اختياري وقديم: يتوقف بعد 2026-12-31؛ Serper هو المصدر الأساسي).")
         return None
-        
+
     key = keys[0]
     cx = cxs[0]
     url = "https://www.googleapis.com/customsearch/v1"
@@ -303,12 +303,12 @@ def verify_google_search():
         "num": 1,
         "gl": "ae"
     }
-    
+
     print(key_origin("GOOGLE_SEARCH_API_KEY", key))
     try:
         print("🔄 محاولة إرسال طلب بحث تجريبي لـ Google Search...")
         response = requests.get(url, params=params, timeout=10)
-        
+
         if response.status_code == 200:
             print("✅ نجح الاتصال بـ Google Custom Search API وحصة البحث متوفرة.")
             return True
@@ -333,7 +333,7 @@ def verify_proxy():
     if not proxy_url:
         print("ℹ️ البروكسي السكني غير مفعّل (PROXY_URL فارغ).")
         return None
-        
+
     try:
         print(f"🔄 محاولة إرسال طلب فحص اتصال عبر البروكسي ({_proxy_host(proxy_url)})...")
         proxies = {"http": proxy_url, "https": proxy_url}

@@ -1,0 +1,27 @@
+# Tool configuration only: the project runs from the repository root (python main.py, python cli_bridge.py ...)
+# and is not packaged.
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["dashboard"]
+
+[tool.ruff.lint]
+# pycodestyle errors and warnings, Pyflakes, flake8-bugbear.
+select = ["E", "W", "F", "B"]
+ignore = [
+    "E501",  # long lines: the code keeps long comments and messages on one line; no formatter is enforced
+    "E731",  # lambda assigned to a name: used for small local callbacks
+    "E741",  # `l` as a variable name: used in colour/geometry code (l = lightness, left)
+    "B905",  # zip() without strict=: adding strict= would change behaviour on unequal lengths
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Entry points that set up sys.path, the environment or logging before importing the project modules.
+"main.py" = ["E402"]
+"cli_bridge.py" = ["E402"]
+"categories.py" = ["E402"]
+"scripts/*.py" = ["E402"]
+# pytest fixtures are injected by parameter name (F811); test helpers patch sys.path before importing (E402);
+# closures and throwaway names in tests are deliberate.
+"tests/**/*.py" = ["F811", "E402", "F841", "B007", "B008", "B023"]
