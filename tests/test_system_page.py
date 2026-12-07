@@ -18,7 +18,7 @@ import subprocess
 
 import pytest
 
-from laqta_kernel import DASH, NEEDS_LARAVEL, NEEDS_NODE, NODE, PHP, sql, stub_env
+from laqta_kernel import DASH, NEEDS_LARAVEL, NEEDS_NODE, NODE, sql, stub_env
 from test_dashboard_login import artisan, run
 from test_health_attention import HEALTHY, ONLINE, _facts, _php, _v
 

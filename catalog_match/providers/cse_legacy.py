@@ -149,7 +149,7 @@ class CseLegacyProvider(BaseProvider):
             params = self.params_for(query, hl, key, cx)   # the cassette stores them without key and cx
             try:
                 resp = cassette.http(self.name, "GET", CSE_URL,
-                                     lambda: http.get(CSE_URL, params=params, timeout=self.timeout), params=params)
+                                     lambda: http.get(CSE_URL, params=params, timeout=self.timeout), params=params)  # noqa: B023
             except Exception as exc:
                 text = f"{type(exc).__name__}: {exc}"
                 timed_out = "timeout" in text.lower() or "timed out" in text.lower()

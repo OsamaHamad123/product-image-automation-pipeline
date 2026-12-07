@@ -10,7 +10,6 @@ through the Laravel kernel with Http::fake and a fake DNS resolver; no real netw
 import io
 from urllib.parse import quote
 
-import pytest
 
 from laqta_kernel import NEEDS_LARAVEL, stub_env
 from test_dashboard_security import PNG, _png, candidate, dashboard  # noqa: F401 - candidate is a fixture

@@ -266,7 +266,7 @@ def log_runner(*args):
     time_str = datetime.now().strftime("%H:%M:%S")
     formatted = f"[{time_str}] {msg}"
     builtins.print(formatted)
-    
+
     # الإضافة للقائمة المشتركة في الذاكرة مع تحديد حد أقصى 100 سطر لمنع تسرب الذاكرة
     RUNNER_LOGS.append(formatted)
     if len(RUNNER_LOGS) > 100:
@@ -307,18 +307,18 @@ def log_error_to_laravel(error_message, barcode=None, product_name=None, brand=N
     """
     import threading
     from datetime import datetime
-    
+
     log_file_path = LARAVEL_LOG_PATH
-    
+
     # التأكد من وجود المجلد
     log_dir = os.path.dirname(log_file_path)
     try:
         os.makedirs(log_dir, exist_ok=True)
     except Exception:
         pass
-        
+
     time_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    
+
     # بناء تفاصيل المنتج إن وجدت
     prod_details = []
     if product_name:
@@ -327,16 +327,16 @@ def log_error_to_laravel(error_message, barcode=None, product_name=None, brand=N
         prod_details.append(f"Brand: {brand}")
     if barcode:
         prod_details.append(f"Barcode: {barcode}")
-        
+
     context_str = f" - [{', '.join(prod_details)}]" if prod_details else ""
-    
+
     # صياغة السطر بتنسيق لارافيل
     formatted_log = redact(f"[{time_str}] local.{level}: Python Pipeline{context_str}: {error_message}") + "\n"
-    
+
     # استخدام قفل محلي لحماية الكتابة المتزامنة في نفس العملية
     if not hasattr(log_error_to_laravel, "_lock"):
         log_error_to_laravel._lock = threading.Lock()
-        
+
     with log_error_to_laravel._lock:
         try:
             with open(log_file_path, "a", encoding="utf-8") as f:
@@ -350,10 +350,10 @@ def log_and_fail(barcode, product_name, brand, error_message):
     """
     error_message = redact(error_message)
     log_runner(f"❌ فشل أتمتة المنتج '{product_name}': {error_message}")
-    
+
     # تدوين الفشل في ملف سجلات لارافيل
     log_error_to_laravel(error_message, barcode=barcode, product_name=product_name, brand=brand, level="ERROR")
-    
+
     try:
         import local_cache_db
         local_cache_db.save_product_failure(barcode, product_name, brand, error_message)

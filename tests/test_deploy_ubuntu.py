@@ -1568,7 +1568,7 @@ def test_logrotate_covers_the_three_log_places_and_never_collides_with_the_dashb
     assert not PLACEHOLDER.search(code)
     first, second = code.split("}", 1)[0], code.split("}", 1)[1]
     for directive in ("copytruncate", "dateext", "weekly", "maxsize 50M", "rotate 8", "compress", "missingok", "notifempty",
-                      f"su laqta laqta"):
+                      "su laqta laqta"):
         assert directive in first, directive                       # dateext: names never clash with pipeline.log.1 .. .5
     assert "nightly" not in first and "nightly" in second
     assert "rotate 0" in second and "minage 60" in second and "copytruncate" not in second   # nightly logs: deleted at 60 days, never emptied

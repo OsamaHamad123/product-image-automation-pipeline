@@ -2,3 +2,4 @@
 pytest
 pytest-asyncio
 PyYAML
+ruff==0.17.6

@@ -1,6 +1,5 @@
 # image_dedup_bktree.py
 # كشف التكرارات البصرية عبر التشفير الإدراكي وشجرة BK (Perceptual Hashing & BK-Trees)
-import os
 from PIL import Image
 import numpy as np
 import scipy.fftpack

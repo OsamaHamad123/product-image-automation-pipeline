@@ -226,7 +226,7 @@ def test_a_setting_of_zero_turns_hedging_off(monkeypatch):
 
 def test_the_web_and_shopping_endpoints_hedge_too_and_visual_search_never_does(monkeypatch):
     hedge_after(monkeypatch, 0.05)
-    for cls, count in ((SerperWebProvider, 1), (SerperShoppingProvider, 1)):
+    for cls, count in ((SerperWebProvider, 1), (SerperShoppingProvider, 1)):  # noqa: B007
         release = threading.Event()
         session = Session(lambda: (release.wait(0.5), Resp())[1], lambda: Resp())
         res = make(cls, session).search("almarai milk", "en", SPEC)

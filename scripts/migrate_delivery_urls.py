@@ -152,7 +152,7 @@ def apply(worksheet, items, flush=True):
     except Exception:
         found = {}
     bucket = {"SYNCED": "written", "PENDING": "pending", "FAILED": "pending"}
-    for row, wid in ids.items():
+    for row, wid in ids.items():  # noqa: B007
         status = str((found.get(wid) or {}).get("status") or "PENDING").upper()
         counts[bucket.get(status, "conflict")] += 1
     return counts

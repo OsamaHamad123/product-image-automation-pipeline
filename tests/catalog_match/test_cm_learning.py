@@ -11,7 +11,7 @@ import socket
 import pytest
 from PIL import Image, ImageDraw
 
-from catalog_match import decide, learning, pipeline, settings
+from catalog_match import learning, pipeline, settings
 from catalog_match.fetch import phash_hex
 from catalog_match.identity import build_sku_spec
 from catalog_match.models import Candidate, FetchedImage, ProviderResult, VerificationResult

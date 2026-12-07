@@ -28,7 +28,6 @@ needed were recorded. The decision about a stronger reader is the owner's, on th
 
 import argparse
 import json
-import os
 import sys
 import time
 from pathlib import Path

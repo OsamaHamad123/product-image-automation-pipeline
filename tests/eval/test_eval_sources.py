@@ -7,9 +7,7 @@
   its page reads, each counted with its cost and the live time it adds; a row with no usable brand spends nothing.
 """
 
-import contextlib
 import importlib.util
-import io
 import json
 from pathlib import Path
 

@@ -3,9 +3,7 @@
 
 import os
 import sqlite3
-import pymysql
-import json
-from datetime import datetime
+import pymysql  # noqa: F401
 
 # وظيفة بسيطة لقراءة ملف .env وتعيين المتغيرات البيئية يدوياً
 def load_env(env_path=".env"):
@@ -41,22 +39,22 @@ def migrate_table(sqlite_conn, maria_conn, table_name, unique_key=None):
     sqlite_cursor = sqlite_conn.cursor()
     sqlite_cursor.execute(f"SELECT * FROM {table_name}")
     rows = sqlite_cursor.fetchall()
-    
+
     if not rows:
         print(f"ℹ️ لا توجد بيانات في جدول {table_name} لترحيلها.")
         return
-        
+
     maria_cursor = maria_conn.cursor()
-    
+
     # الحصول على أسماء الأعمدة
     columns = list(rows[0].keys())
     col_list = ", ".join([f"`{c}`" for c in columns])
     placeholder_list = ", ".join(["%s"] * len(columns))
-    
+
     # بناء جملة INSERT IGNORE أو REPLACE
     # نستخدم REPLACE لضمان تحديث السجلات إذا كانت موجودة مسبقاً
     sql = f"REPLACE INTO {table_name} ({col_list}) VALUES ({placeholder_list})"
-    
+
     success_count = 0
     for row in rows:
         values = [row[c] for c in columns]
@@ -65,7 +63,7 @@ def migrate_table(sqlite_conn, maria_conn, table_name, unique_key=None):
             success_count += 1
         except Exception as e:
             print(f"⚠️ خطأ أثناء ترحيل سجل من {table_name}: {e}")
-            
+
     maria_conn.commit()
     print(f"✅ تم ترحيل {success_count}/{len(rows)} سجل بنجاح في جدول {table_name}.")
 
@@ -73,17 +71,17 @@ def main():
     if not os.path.exists(SQLITE_DB):
         print(f"❌ لم يتم العثور على قاعدة بيانات SQLite في المسار: {SQLITE_DB}")
         return
-        
+
     print("🚀 بدء عملية ترحيل البيانات من SQLite إلى MariaDB...")
-    
+
     try:
         # تهيئة قاعدة بيانات وجداول MariaDB أولاً عبر موديول local_cache_db
         import local_cache_db
         local_cache_db.init_db()
-        
+
         sqlite_conn = sqlite_connect(SQLITE_DB)
         maria_conn = get_mariadb_connection()
-        
+
         tables = [
             "resolved_products",
             "product_failures",
@@ -92,17 +90,17 @@ def main():
             "curation_candidates",
             "automation_state"
         ]
-        
+
         for table in tables:
             try:
                 migrate_table(sqlite_conn, maria_conn, table)
             except Exception as e:
                 print(f"❌ فشل ترحيل الجدول {table}: {e}")
-                
+
         sqlite_conn.close()
         maria_conn.close()
         print("🎉 اكتمل ترحيل كافة الجداول بنجاح!")
-        
+
     except Exception as e:
         print(f"❌ حدث خطأ غير متوقع أثناء الترحيل: {e}")
 
