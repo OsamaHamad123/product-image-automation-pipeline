@@ -1,7 +1,7 @@
 # Redis -> MariaDB -> Google Sheets outbox flusher (sync_worker.py).
 # Needed ONLY when Redis is used (install.sh --with-redis). Without Redis the worker exits at once
 # ("no Redis, nothing to do") and sheet writes go straight through the MariaDB outbox from the bridge process,
-# so leave this unit disabled in that case (the Windows start_all.bat starts it only when Redis answers).
+# so leave this unit disabled in that case (the Windows scripts/windows/start_all.bat starts it only when Redis answers).
 # Memory cap: same as laqta-nightly.service (MemoryMax is filled in by install.sh). Restart=always
 # brings the worker back after an OOM kill.
 # The @NAME@ words are filled in by install.sh.

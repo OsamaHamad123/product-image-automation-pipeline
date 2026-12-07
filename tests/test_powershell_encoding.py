@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPTS = sorted(p for p in list(ROOT.glob("*.ps1")) + list(ROOT.glob("scripts/*.ps1")))
+SCRIPTS = sorted(p for p in list(ROOT.glob("*.ps1")) + list(ROOT.glob("scripts/*.ps1")) + list(ROOT.glob("scripts/windows/*.ps1")))
 
 
 @pytest.mark.parametrize("path", SCRIPTS, ids=lambda p: p.name)

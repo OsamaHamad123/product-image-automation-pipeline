@@ -50,7 +50,7 @@ if ($Unregister) {
 
 if (-not (Test-Path $pythonPath)) {
     Write-Host "❌ لم يتم العثور على بايثون البيئة الافتراضية: $pythonPath" -ForegroundColor Red
-    Write-Host "شغّل setup_and_launch.bat مرة واحدة أولاً لإنشاء .venv." -ForegroundColor Yellow
+    Write-Host "شغّل scripts\windows\setup_and_launch.bat مرة واحدة أولاً لإنشاء .venv." -ForegroundColor Yellow
     exit 1
 }
 if (-not (Test-Path $runnerPath)) {

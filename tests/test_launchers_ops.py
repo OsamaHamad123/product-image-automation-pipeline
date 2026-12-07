@@ -19,9 +19,9 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SETUP = ROOT / "setup_and_launch.ps1"
-DESKTOP = ROOT / "launch_desktop.ps1"
-LAUNCHERS = [SETUP, DESKTOP, ROOT / "start_all.bat", ROOT / "setup_and_launch.bat", ROOT / "launch_desktop.bat"]
+SETUP = ROOT / "scripts" / "windows" / "setup_and_launch.ps1"
+DESKTOP = ROOT / "scripts" / "windows" / "launch_desktop.ps1"
+LAUNCHERS = [SETUP, DESKTOP, ROOT / "scripts" / "windows" / "start_all.bat", ROOT / "scripts" / "windows" / "setup_and_launch.bat", ROOT / "scripts" / "windows" / "launch_desktop.bat"]
 PWSH = shutil.which("pwsh") or shutil.which("powershell")
 
 

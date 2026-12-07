@@ -2,7 +2,8 @@
 # سكربت الإعداد والتشغيل التلقائي بنقرة واحدة لفريق إدخال البيانات
 # يقوم بالتحقق من المتطلبات وتنزيل المكونات المحمولة وتشغيل النظام وإغلاقه تلقائياً عند الانتهاء.
 
-$PSScriptRoot = Split-Path -Parent -Path $MyInvocation.MyCommand.Definition
+# This script lives in scripts\windows; everything below works from the repository root.
+$PSScriptRoot = (Resolve-Path (Join-Path (Split-Path -Parent -Path $MyInvocation.MyCommand.Definition) "..\..")).Path
 Set-Location $PSScriptRoot
 
 # تفعيل بروتوكول TLS 1.2 لضمان تحميل الملفات بشكل آمن ودون مشاكل شبكة من سيرفرات مايكروسوفت أو PHP

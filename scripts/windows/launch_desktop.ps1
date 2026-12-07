@@ -3,6 +3,9 @@
 # يقوم بتشغيل لوحة التحكم بالخلفية وفتح نافذة Chrome بدون أشرطة أدوات (App Mode) وإغلاق الخوادم تلقائياً عند خروجك.
 # لا يوجد خادم FastAPI: لوحة التحكم تستدعي cli_bridge.py مباشرة.
 
+# This script lives in scripts\windows; everything below works from the repository root.
+$PSScriptRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+
 Add-Type -Name Window -Namespace Win32 -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);'
 
 # إخفاء نافذة الـ PowerShell الحالية لتبدو كتطبيق خلفية صامت
