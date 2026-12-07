@@ -213,7 +213,7 @@ def test_compare_runs_reads_an_export(run_rows, tmp_path, capsys):
     assert compare_runs.main([old, new]) == 0
     report = capsys.readouterr().out
     assert "ROWS WHOSE DECISION CHANGED (1)" in report and "gained a pick" in report
-    assert compare_runs.main([str(ROOT / "runs" / "2026-10-03" / "smoke_6.json"), new]) == 0
+    assert compare_runs.main([str(ROOT / "tests" / "fixtures" / "live_run_2026_10_03" / "smoke_6.json"), new]) == 0
 
 
 def test_the_review_scope_takes_every_row_waiting_for_review(run_rows, tmp_path):

@@ -1,6 +1,6 @@
 """catalog_match.brand_discovery: the stores' spelling of a sheet brand they write differently.
 
-Cases are the live run of 2026-10-03 (runs/2026-10-03/smoke_6.json): rows 37 (INA PARAMANS / Ina
+Cases are the live run of 2026-10-03 (tests/fixtures/live_run_2026_10_03/smoke_6.json): rows 37 (INA PARAMANS / Ina
 Paarman's), 45 (RIO MARIE / Rio Mare), 49-52 (SUP/T, SUPER T/, SUPER/T / Super Tasty) and 3 (BARTS
 TRADITON). The guards are just as important: 'American' is never 'Americana', a mapped brand is
 never re-spelled, and nothing found this way auto-publishes. Sockets are blocked.

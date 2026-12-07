@@ -1,4 +1,4 @@
-"""Live run of 2026-10-03 (runs/2026-10-03/smoke_6.json): the 27 rows left without a pick, defect by defect.
+"""Live run of 2026-10-03 (tests/fixtures/live_run_2026_10_03/smoke_6.json): the 27 rows left without a pick, defect by defect.
 
 Every test is built from the real sheet row (and, where a listing matters, the real listing title and
 page) it cites. The sheet's sku_key of every one of the 60 rows must stay exactly what it was: the
@@ -21,7 +21,7 @@ from catalog_match.variants import extract_variants
 from catalog_match.verify import MATCH, MISMATCH, classify
 
 REPO = Path(__file__).resolve().parents[2]
-RUN = REPO / "runs" / "2026-10-03"
+RUN = REPO / "tests" / "fixtures" / "live_run_2026_10_03"
 
 
 @pytest.fixture(autouse=True)

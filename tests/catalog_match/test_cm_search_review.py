@@ -281,7 +281,7 @@ REPO = Path(__file__).resolve().parents[2]
 def suggested_mappings():
     import google_sheets
 
-    with open(REPO / "runs" / "2026-10-03" / "brands_mapping_suggested.csv", encoding="utf-8-sig", newline="") as fh:
+    with open(REPO / "tests" / "fixtures" / "live_run_2026_10_03" / "brands_mapping_suggested.csv", encoding="utf-8-sig", newline="") as fh:
         return google_sheets.parse_brand_mapping_rows([r for r in csv.reader(fh)])
 
 
@@ -336,7 +336,7 @@ def _golden_and_live_specs():
                "category": sku.get("category", ""), "size": sku.get("size", "")}
         yield sku["id"], build_sku_spec(row, maps["mappings"])
     suggested = suggested_mappings()
-    with open(REPO / "runs" / "2026-10-03" / "rows_2_61.csv", encoding="utf-8-sig", newline="") as fh:
+    with open(REPO / "tests" / "fixtures" / "live_run_2026_10_03" / "rows_2_61.csv", encoding="utf-8-sig", newline="") as fh:
         for r in csv.DictReader(fh):
             for mappings in ({}, suggested):
                 yield f"row {r['row']}", spec_of(r["name"], r["brand"], mappings)

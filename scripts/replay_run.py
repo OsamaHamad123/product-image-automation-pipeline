@@ -8,8 +8,8 @@ Usage (from the repository root; no key, no network, no database, no cost):
 
 The cassette comes from the owner's machine (a folder or a zip of it):
 
-    .venv\\Scripts\\python.exe scripts\\smoke_live.py --rows-file runs\\2026-10-03\\rows_2_61.csv ^
-        --brands-file runs\\2026-10-03\\brands_mapping_suggested.csv --dry-run --json runs\\after.json ^
+    .venv\\Scripts\\python.exe scripts\\smoke_live.py --rows-file tests\\fixtures\\live_run_2026_10_03\\rows_2_61.csv ^
+        --brands-file tests\\fixtures\\live_run_2026_10_03\\brands_mapping_suggested.csv --dry-run --json runs\\after.json ^
         --record runs\\cassette_2026-10 --record-shadow
 
 Every row runs through scripts/smoke_live.py's own run_row(), so the --json file has the dry run's format

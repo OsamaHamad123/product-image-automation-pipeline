@@ -4,8 +4,8 @@ Usage (on the machine with the keys, from the repository root):
 
     python scripts/preview_normalizer.py --rows 20                   # the first 20 product rows of the sheet
     python scripts/preview_normalizer.py --rows 20 --start 50        # 20 rows from sheet row 50
-    python scripts/preview_normalizer.py --rows 30 --rows-file runs/2026-10-03/rows_2_61.csv \
-        --brands-file runs/2026-10-03/brands_mapping_suggested.csv  # without the Google Sheet
+    python scripts/preview_normalizer.py --rows 30 --rows-file tests/fixtures/live_run_2026_10_03/rows_2_61.csv \
+        --brands-file tests/fixtures/live_run_2026_10_03/brands_mapping_suggested.csv  # without the Google Sheet
     python scripts/preview_normalizer.py --rows 20 --json preview.json
 
 For every row it prints the sheet name and brand, what the model read (brand, product type, variant, size, pack, the

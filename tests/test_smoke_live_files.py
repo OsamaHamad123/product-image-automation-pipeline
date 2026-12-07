@@ -1,8 +1,8 @@
 """scripts/smoke_live.py without the Google Sheet: products from a file (--rows-file) and Brands Mapping
 from a CSV (--brands-file), so a dry run can run on a machine with the keys but no credentials.json.
 
-The committed files are the 60 products of the live run of 2026-10-03 (runs/2026-10-03/rows_2_61.csv,
-taken from smoke_6.json) and the suggested Brands Mapping (runs/2026-10-03/brands_mapping_suggested.csv).
+The committed files are the 60 products of the live run of 2026-10-03 (tests/fixtures/live_run_2026_10_03/rows_2_61.csv,
+taken from smoke_6.json) and the suggested Brands Mapping (tests/fixtures/live_run_2026_10_03/brands_mapping_suggested.csv).
 """
 
 import importlib.util
@@ -14,7 +14,7 @@ import pytest
 from catalog_match.identity import build_sku_spec
 
 REPO = Path(__file__).resolve().parents[1]
-RUNS = REPO / "runs" / "2026-10-03"
+RUNS = REPO / "tests" / "fixtures" / "live_run_2026_10_03"
 
 
 @pytest.fixture(scope="module")
